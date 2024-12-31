@@ -43,6 +43,21 @@ day19_part1 input = do
     let result = length $ filter id $ map (possible patterns) designs
     return (Ints [result])
 
+{-
+countPossible :: [String] -> String -> Int
+countPossible patterns =
+    count
+    where
+        count :: String -> Int
+        count [] = 1
+        count d =
+            foldr (\p acc ->
+                if length p <= length d && p == take (length p) d
+                    then count (drop (length p) d) + acc
+                    else acc
+                ) 0 patterns
+-}
+
 -- Part 2
 day19_part2 :: String -> IO Answer
 day19_part2 _input = do
